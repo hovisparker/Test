@@ -1,24 +1,28 @@
 import unittest
 
-from calc.calculator import add, sub, mul, div
+from calc.calculator import calculate
 
 
 class TestCalculator(unittest.TestCase):
     def test_add(self):
-        self.assertEqual(add(2, 3), 5)
+        self.assertEqual(calculate("add", 2, 3), 5)
 
     def test_sub(self):
-        self.assertEqual(sub(9, 4), 5)
+        self.assertEqual(calculate("sub", 9, 4), 5)
 
     def test_mul(self):
-        self.assertEqual(mul(3, 4), 12)
+        self.assertEqual(calculate("mul", 3, 4), 12)
 
     def test_div(self):
-        self.assertEqual(div(8, 2), 4)
+        self.assertEqual(calculate("div", 8, 2), 4)
 
     def test_div_zero(self):
         with self.assertRaises(ZeroDivisionError):
-            div(8, 0)
+            calculate("div", 8, 0)
+
+    def test_invalid_op(self):
+        with self.assertRaises(ValueError):
+            calculate("pow", 2, 3)
 
 
 if __name__ == "__main__":
